@@ -34,7 +34,7 @@ def color_rbd_from_csv(filename, object_name):
     residues = []
     scores = []
     #Reset the color before coloring the structure
-    cmd.color_deep("gray50", 'RBD', 0)
+    cmd.color_deep("gray90", 'RBD', 0)
 
     with open(filename, 'r') as csvfile:
         reader = csv.reader(csvfile)
@@ -47,7 +47,7 @@ def color_rbd_from_csv(filename, object_name):
     norm_scores = normalize_scores(scores)
     
     # Define color gradient (grey to red)
-    color_map = mcolors.LinearSegmentedColormap.from_list("custom", [(0.5, 0.5, 0.5), (1, 0, 0)])
+    color_map = mcolors.LinearSegmentedColormap.from_list("custom", [(0.9, 0.9, 0.9), (1, 0, 0)])
     
     for res, norm_score in zip(residues, norm_scores):
         color = color_map(norm_score)[:3]  
